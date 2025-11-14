@@ -52,6 +52,11 @@
   info[@"installTime"] = [NSNull null];
   info[@"updateTime"] = [NSNull null];
   
+  // Android version and SDK information (not applicable on macOS, so nil)
+  info[@"androidVersion"] = [NSNull null];
+  info[@"androidSdkVersion"] = [NSNull null];
+  info[@"androidCodename"] = [NSNull null];
+  
   return [info copy];
 }
 

@@ -94,6 +94,13 @@ class _MyHomePageState extends State<MyHomePage> {
             _packageInfo.updateTime?.toIso8601String() ??
                 'Update time not available',
           ),
+          // New Android-specific information
+          if (_packageInfo.androidVersion != null)
+            _infoTile('Android Version', _packageInfo.androidVersion!),
+          if (_packageInfo.androidSdkVersion != null)
+            _infoTile('Android SDK Version', _packageInfo.androidSdkVersion.toString()),
+          if (_packageInfo.androidCodename != null)
+            _infoTile('Android Codename', _packageInfo.androidCodename!),
         ],
       ),
     );

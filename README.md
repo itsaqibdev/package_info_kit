@@ -24,6 +24,7 @@ A comprehensive Flutter package for querying information about the application p
 - 🔐 **Security**: Retrieve build signature (Android)
 - 🛒 **Distribution**: Get installer store information
 - ⏰ **Timeline**: Access install time and update time
+- 🤖 **Android Specific**: Get Android version, SDK version, and codename
 - 🔄 **Cross-platform**: Support for Android, iOS, and macOS
 - 🧪 **Testing**: Built-in support for mock values in tests
 - 📦 **Easy Integration**: Simple API with static convenience methods
@@ -78,6 +79,11 @@ String buildSignature = packageInfo.buildSignature;
 String? installerStore = packageInfo.installerStore;
 DateTime? installTime = packageInfo.installTime;
 DateTime? updateTime = packageInfo.updateTime;
+
+// New Android-specific features
+String? androidVersion = packageInfo.androidVersion;
+int? androidSdkVersion = packageInfo.androidSdkVersion;
+String? androidCodename = packageInfo.androidCodename;
 ```
 
 ### Complete Example
@@ -110,6 +116,11 @@ class MyApp extends StatelessWidget {
                   ListTile(title: const Text('Package Name'), subtitle: Text(info.packageName)),
                   ListTile(title: const Text('Version'), subtitle: Text(info.version)),
                   ListTile(title: const Text('Build Number'), subtitle: Text(info.buildNumber)),
+                  // Android-specific information
+                  if (info.androidVersion != null)
+                    ListTile(title: const Text('Android Version'), subtitle: Text(info.androidVersion!)),
+                  if (info.androidSdkVersion != null)
+                    ListTile(title: const Text('Android SDK Version'), subtitle: Text(info.androidSdkVersion.toString())),
                 ],
               );
             } else if (snapshot.hasError) {
@@ -138,6 +149,9 @@ void main() {
       buildNumber: '1',
       buildSignature: 'mock-signature',
       installerStore: 'play_store',
+      androidVersion: '13',
+      androidSdkVersion: 33,
+      androidCodename: 'REL',
     );
     
     // Your tests here
@@ -160,6 +174,9 @@ Main class for accessing package information.
 - `installerStore` - The installer store information
 - `installTime` - The time when the application was installed
 - `updateTime` - The time when the application was last updated
+- `androidVersion` - The Android version (e.g., "12", "13") - Android only
+- `androidSdkVersion` - The Android SDK version (e.g., 31, 33) - Android only
+- `androidCodename` - The Android codename (e.g., "REL") - Android only
 
 #### Methods
 - `PackageInfo.fromPlatform()` - Retrieves package information from the platform
@@ -177,13 +194,16 @@ Main class for accessing package information.
 | Installer Store | ✅ | ✅ |
 | Install Time | ✅ | ❌ |
 | Update Time | ✅ | ❌ |
+| Android Version | ✅ | ❌ |
+| Android SDK Version | ✅ | ❌ |
+| Android Codename | ✅ | ❌ |
 | Web Support | ⏳ | ✅ |
 | Linux Support | ⏳ | ✅ |
 | Windows Support | ⏳ | ✅ |
 
 ## 📝 Additional Information
 
-This package is inspired by [package_info_plus](https://pub.dev/packages/package_info_plus) but extends its functionality with additional features like install time and update time information.
+This package is inspired by [package_info_plus](https://pub.dev/packages/package_info_plus) but extends its functionality with additional features like install time, update time, and Android version information.
 
 For more detailed usage, check out the [example](example/lib/main.dart) provided in the package.
 

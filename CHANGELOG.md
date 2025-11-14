@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Installer store information
   - Install time
   - Update time
+- Android-specific information:
+  - Android version
+  - Android SDK version
+  - Android codename
 - Cross-platform support:
   - Android (fully implemented)
   - iOS (fully implemented)

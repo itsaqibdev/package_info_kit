@@ -23,6 +23,9 @@ class PackageInfo {
     this.installerStore,
     this.installTime,
     this.updateTime,
+    this.androidVersion,
+    this.androidSdkVersion,
+    this.androidCodename,
   });
 
   /// The app name.
@@ -55,6 +58,21 @@ class PackageInfo {
 
   /// The time when the application was last updated.
   final DateTime? updateTime;
+
+  /// The Android version (e.g., "12", "13").
+  ///
+  /// Only available on Android devices, null on other platforms.
+  final String? androidVersion;
+
+  /// The Android SDK version (e.g., 31, 33).
+  ///
+  /// Only available on Android devices, null on other platforms.
+  final int? androidSdkVersion;
+
+  /// The Android codename (e.g., "REL" for release versions).
+  ///
+  /// Only available on Android devices, null on other platforms.
+  final String? androidCodename;
 
   /// Retrieves package information from the platform.
   ///
@@ -89,6 +107,9 @@ class PackageInfo {
       updateTime: packageInfoMap['updateTime'] != null
           ? DateTime.fromMillisecondsSinceEpoch(packageInfoMap['updateTime'] as int)
           : null,
+      androidVersion: packageInfoMap['androidVersion'] as String?,
+      androidSdkVersion: packageInfoMap['androidSdkVersion'] as int?,
+      androidCodename: packageInfoMap['androidCodename'] as String?,
     );
     
     return _cachedPackageInfo!;
@@ -110,6 +131,9 @@ class PackageInfo {
     String? installerStore,
     DateTime? installTime,
     DateTime? updateTime,
+    String? androidVersion,
+    int? androidSdkVersion,
+    String? androidCodename,
   }) {
     _cachedPackageInfo = PackageInfo(
       appName: appName,
@@ -120,6 +144,9 @@ class PackageInfo {
       installerStore: installerStore,
       installTime: installTime,
       updateTime: updateTime,
+      androidVersion: androidVersion,
+      androidSdkVersion: androidSdkVersion,
+      androidCodename: androidCodename,
     );
   }
 
@@ -134,6 +161,9 @@ class PackageInfo {
       'installerStore': installerStore,
       'installTime': installTime?.millisecondsSinceEpoch,
       'updateTime': updateTime?.millisecondsSinceEpoch,
+      'androidVersion': androidVersion,
+      'androidSdkVersion': androidSdkVersion,
+      'androidCodename': androidCodename,
     };
   }
 
@@ -148,7 +178,10 @@ class PackageInfo {
         other.buildSignature == buildSignature &&
         other.installerStore == installerStore &&
         other.installTime == installTime &&
-        other.updateTime == updateTime;
+        other.updateTime == updateTime &&
+        other.androidVersion == androidVersion &&
+        other.androidSdkVersion == androidSdkVersion &&
+        other.androidCodename == androidCodename;
   }
 
   @override
@@ -162,6 +195,9 @@ class PackageInfo {
       installerStore,
       installTime,
       updateTime,
+      androidVersion,
+      androidSdkVersion,
+      androidCodename,
     );
   }
 
@@ -170,6 +206,8 @@ class PackageInfo {
     return 'PackageInfo(appName: $appName, packageName: $packageName, '
         'version: $version, buildNumber: $buildNumber, '
         'buildSignature: $buildSignature, installerStore: $installerStore, '
-        'installTime: $installTime, updateTime: $updateTime)';
+        'installTime: $installTime, updateTime: $updateTime, '
+        'androidVersion: $androidVersion, androidSdkVersion: $androidSdkVersion, '
+        'androidCodename: $androidCodename)';
   }
 }

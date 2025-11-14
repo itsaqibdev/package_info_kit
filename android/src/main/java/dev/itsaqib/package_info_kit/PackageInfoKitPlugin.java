@@ -85,6 +85,11 @@ public class PackageInfoKitPlugin implements FlutterPlugin, MethodCallHandler {
     info.put("installTime", packageInfo.firstInstallTime);
     info.put("updateTime", packageInfo.lastUpdateTime);
     
+    // Android version and SDK information
+    info.put("androidVersion", Build.VERSION.RELEASE);
+    info.put("androidSdkVersion", Build.VERSION.SDK_INT);
+    info.put("androidCodename", Build.VERSION.CODENAME);
+    
     return info;
   }
 }
